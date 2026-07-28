@@ -1,0 +1,14 @@
+{
+    "name": "Nuxt3-devcontainer",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/app",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "Vue.volar",
+                "esbenp.prettier-vscode"
+            ]
+        }
+    }
+}
