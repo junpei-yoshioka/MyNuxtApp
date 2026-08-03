@@ -1,6 +1,6 @@
 <template>
     <div class="tasks-page" >
-        <Table />
+        <TaskTable />
     </div>
 </template>
 
