@@ -8,10 +8,9 @@
 
     const props = defineProps([ 'tasks', 'search' ])
 
-    const emit = defineEmits(['click:item'])
+    const emit = defineEmits(['click:item', 'click:row'])
 
     const handleRowClick = ( event, row ) => {
-        //console.log(row.item)
         emit('click:item', row.item)
     }
 
