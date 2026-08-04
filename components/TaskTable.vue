@@ -1,53 +1,41 @@
 <script setup>
+    const headers = [
+        { title:"タイトル", key: "title", width: "150px" },
+        { title:"ステータス", key: "status", width: "100px" },
+        { title:"期限日", key: "dueDate", width: "100px" },
+        { title:"担当者", key: "assignee", width: "100px" },
+    ]
 
-const { tasks, headers } = useTasks()
+    const props = defineProps([ 'tasks', 'search' ])
 
-const getStatusColor = (status) => {
-    if ( status === "完了" )  return "success"
-    if ( status === "進行中" ) return "primary"
-    if ( status === "未着手" ) return "default"
-}
+    const emit = defineEmits(['click:item'])
 
-const search = ref('')
-const selectedTask = ref(null)
-const showDialog = ref(false)
-const isEditing = ref(false)
+    const handleRowClick = ( event, row ) => {
+        //console.log(row.item)
+        emit('click:item', row.item)
+    }
 
-
-
-const handleRowClick = (event, { item }) => {
-    selectedTask.value = item
-    showDialog.value = true
-}
-
+    const getStatusColor = (status) => {
+        if ( status === "完了" )  return "success"
+        if ( status === "進行中" ) return "primary"
+        if ( status === "未着手" ) return "default"
+    }
 </script>
 
 <template>
-    <v-container>
-
-        <v-text-field
-            v-model="search"
-            label="検索"
-            prepend-inner-icon="mdi-magnify"
-            clearable
-        />
-
-        <task-form-dialog />
-
-        <v-data-table 
-            :headers="headers" 
-            :items="tasks"
-            :search="search"
-            :items-per-page="5"
-            :items-per-page-options="[5,10,15,-1]"
-            hover
-            @click:row="handleRowClick"
-        >
-            <template #item.status="{ item }">
-                <v-chip :color="getStatusColor(item.status)">  
-                    {{ item.status }}
-                </v-chip>
-            </template>
-        </v-data-table>  
-    </v-container>
+    <v-data-table 
+        :headers="headers" 
+        :items="props.tasks"
+        :search="props.search"
+        :items-per-page="5"
+        :items-per-page-options="[5,10,15,-1]"
+        hover
+        @click:row="handleRowClick"
+    >
+        <template #item.status="{ item }">
+            <v-chip :color="getStatusColor(item.status)">  
+                {{ item.status }}
+            </v-chip>
+        </template>
+    </v-data-table>  
 </template>
