@@ -1,5 +1,6 @@
-export const useTasks = () => {
-    
+
+export function getTasks() {
+
     const tasks = ref([
         { id: 1,  title: "ログイン機能の実装",          description: "ユーザー認証機能を実装する",          status: "完了",   dueDate: "2024-06-02", assignee: "ユーザーA", createdAt: "2024-06-01" },
         { id: 2,  title: "データベース設計",            description: "テーブル定義とER図を作成する",        status: "完了",   dueDate: "2024-06-04", assignee: "ユーザーB", createdAt: "2024-06-03" },
@@ -24,7 +25,6 @@ export const useTasks = () => {
     ])
 
     return {
-        tasks,
+        tasks
     }
 }
-

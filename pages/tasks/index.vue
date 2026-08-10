@@ -1,26 +1,50 @@
 <script setup>
-import { routerViewLocationKey } from 'vue-router';
-import { consoleError } from 'vuetify/lib/util/console.mjs';
-import TaskTable from '~/components/TaskTable.vue';
 
-    const router = useRouter()
-
-    const { tasks } = useTasks()
+    const { tasks } = getTasks()
     const search = ref('')
 
-    const data = ref(null)
+    const data = ref({id:undefined, title:undefined, description:undefined, status:undefined, dueDate:undefined, assignee: undefined, createdAt: undefined})
     const showDialog = ref(false)
 
+    const isCreating = ref(false)
+
+    //タスク一覧の行が押されたときに、データを取得
     const handleRowClick = (row) => {
-        //console.log(row)
         data.value = row
         showDialog.value = true
     }
 
+    //キャンセル・閉じるボタンが押されたとき
     const handleClose = () => {
+        //data.value = {}
         showDialog.value = false
+        isCreating.value = false
     }
 
+    //保存ボタンを押したとき
+    const handleSave = (editData) => {
+        //新規作成の場合に、editData.idに「配列の要素数＋１」の番号を付与
+        if (isCreating.value) {
+            editData.id = tasks.value.length + 1
+            tasks.value.push(editData)
+        } 
+        //編集の場合は、該当するidのデータを上書き
+        else { 
+            for(let i = 0; i < tasks.value.length; i++){
+                if( tasks.value[i].id === editData.id ){
+                tasks.value[i] = editData
+                }
+            }
+        }
+        
+        isCreating.value = false
+    }
+
+    //新規作成ボタンを押したとき
+    const handleCreateTask = () => {
+        isCreating.value = true
+        showDialog.value = true
+    }
 </script>
 
 <template>
@@ -34,9 +58,11 @@ import TaskTable from '~/components/TaskTable.vue';
                 clearable
             />
 
+            <v-btn color="primary" @click="handleCreateTask">新規作成</v-btn>
+
             <TaskTable :tasks="tasks" :search="search" @click:item="handleRowClick"></TaskTable>
 
-            <TaskFormDialog :data="data" :showDialog="showDialog" @click:close="handleClose"></TaskFormDialog>
+            <TaskFormDialog :data="data" v-model:show-dialog="showDialog" :is-creating="isCreating" @click:close="handleClose" @click:save="handleSave"></TaskFormDialog>
             
         </v-container>
     </div>
