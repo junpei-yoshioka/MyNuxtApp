@@ -17,8 +17,8 @@
     //キャンセル・閉じるボタンが押されたとき
     const handleClose = () => {
         //data.value = {}
-        showDialog.value = false
         isCreating.value = false
+        showDialog.value = false
     }
 
     //保存ボタンを押したとき
@@ -51,14 +51,16 @@
     
     <div class="tasks-page" >
         <v-container>
-            <v-text-field
-                v-model="search"
-                label="検索"
-                prepend-inner-icon="mdi-magnify"
-                clearable
-            />
+            <div class="d-flex flex-row justify-center">
+                <v-text-field
+                    v-model="search"
+                    label="検索"
+                    prepend-inner-icon="mdi-magnify"
+                    clearable
+                />
 
-            <v-btn color="primary" @click="handleCreateTask">新規作成</v-btn>
+                <v-btn color="primary" @click="handleCreateTask">新規作成</v-btn>
+            </div>
 
             <TaskTable :tasks="tasks" :search="search" @click:item="handleRowClick"></TaskTable>
 
