@@ -1,15 +1,17 @@
-<script setup>
+<script setup lang="ts">
 
-    const { tasks } = getTasks()
+import type { Task } from '~/types/task'
+
+    const { tasks } =  getTasks()
     const search = ref('')
 
-    const data = ref({id:undefined, title:undefined, description:undefined, status:undefined, dueDate:undefined, assignee: undefined, createdAt: undefined})
+    const data = ref()
     const showDialog = ref(false)
 
     const isCreating = ref(false)
 
     //タスク一覧の行が押されたときに、データを取得
-    const handleRowClick = (row) => {
+    const handleRowClick = (row: Task) => {
         data.value = row
         showDialog.value = true
     }
@@ -22,7 +24,7 @@
     }
 
     //保存ボタンを押したとき
-    const handleSave = (editData) => {
+    const handleSave = (editData: Task) => {
         //新規作成の場合に、editData.idに「配列の要素数＋１」の番号を付与
         if (isCreating.value) {
             editData.id = tasks.value.length + 1

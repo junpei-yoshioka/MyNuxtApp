@@ -61,7 +61,7 @@
             <v-card-text>
                 <v-form v-if="isFormMode" ref="form">
                     <v-text-field v-model="editData.title" label="タイトル" type="text" :rules="formRules" />
-                    <v-text-field v-model="editData.description" label="詳細" type="text" :rules="formRules" />
+                    <v-text-field v-model="editData.description" label="詳細" type="text" />
                     <v-select v-model="editData.status" label="ステータス" :items="status" :rules="formRules" />
                     <v-text-field v-model="editData.dueDate" label="期限日" type="date" :rules="formRules" />
                     <v-text-field v-model="editData.assignee" label="担当者" type="text" :rules="formRules" />
