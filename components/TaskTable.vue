@@ -24,7 +24,7 @@ import type { Task } from '~/types/task'
         emit('click:item', row.item)
     }
 
-    const getStatusColor = ( status: string ) => {
+    const getStatusColor = ( status: string  | undefined) => {
         if ( status === "完了" )  return "success"
         if ( status === "進行中" ) return "primary"
         if ( status === "未着手" ) return "default"

@@ -1,11 +1,21 @@
 <script setup lang="ts">
 
-import type { Task } from '~/types/task'
+    import type { Task } from '~/types/task'
 
     const { tasks } =  getTasks()
     const search = ref('')
 
-    const data = ref()
+    //データの初期化
+    const data = ref<Task>({
+        id: undefined, 
+        title: undefined, 
+        description: undefined, 
+        status: '', 
+        dueDate: undefined, 
+        assignee: undefined, 
+        createdAt: undefined 
+    })
+
     const showDialog = ref(false)
 
     const isCreating = ref(false)
