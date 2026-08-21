@@ -4,7 +4,7 @@ export interface Task {
     id: number | undefined,
     title: string | undefined,
     description?: string,
-    status: TaskStatus | '',
+    status: TaskStatus,
     dueDate: string | undefined,
     assignee: string | undefined,
     createdAt: string | undefined,

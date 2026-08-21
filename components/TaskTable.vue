@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Task } from '~/types/task'
+    import type { Task, TaskStatus } from '~/types/task'
 
     const headers = [
         { title:"タイトル", key: "title", width: "150px" },
@@ -24,7 +24,7 @@ import type { Task } from '~/types/task'
         emit('click:item', row.item)
     }
 
-    const getStatusColor = ( status: string  | undefined) => {
+    const getStatusColor = ( status: TaskStatus) => {
         if ( status === "完了" )  return "success"
         if ( status === "進行中" ) return "primary"
         if ( status === "未着手" ) return "default"

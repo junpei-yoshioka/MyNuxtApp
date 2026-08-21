@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-    import type { Task } from '~/types/task'
+    import type { Task, TaskStatus } from '~/types/task'
 
     const isEditing = ref(false)
     const formRef = useTemplateRef('form')
@@ -9,14 +9,13 @@
     const status = ['完了', '進行中', '未着手']
 
     //データの初期化
-    const editData = ref<Task>({ 
-        id: undefined, 
-        title: undefined, 
+    const editData = ref<Omit<Task, "createdAt">>({
+        id: undefined,
+        title: undefined,
         description: undefined, 
-        status: '', 
+        status: "未着手", 
         dueDate: undefined, 
         assignee: undefined, 
-        createdAt: undefined 
     })
 
     const props = defineProps<{
@@ -27,7 +26,7 @@
 
     const emit = defineEmits<{
         'click:close': []
-        'click:save': [editData: Task]
+        'click:save': [editData: Omit<Task, "createdAt">]
     }>()
 
     //入力、読み取りモードの変更のフラグ
@@ -47,13 +46,12 @@
         
         //編集→キャンセル→新規作成の際にデータが残っていることを防ぐ）
         editData.value = { 
-            id: undefined, 
+            id: undefined,
             title: undefined, 
             description: undefined, 
-            status: '', 
+            status: "未着手", 
             dueDate: undefined, 
             assignee: undefined, 
-            createdAt: undefined 
         }
         emit('click:close')
         isEditing.value = false
@@ -72,18 +70,17 @@
 
         //編集→キャンセル→新規作成の際にデータが残っていることを防ぐ）
         editData.value = { 
-            id: undefined, 
+            id: undefined,
             title: undefined, 
             description: undefined, 
-            status: '', 
+            status: "未着手", 
             dueDate: undefined, 
             assignee: undefined, 
-            createdAt: undefined 
         }
     }
 
     //ステータス
-    const getStatusColor = (status: string) => {
+    const getStatusColor = (status: TaskStatus) => {
         if ( status === "完了" )  return "success"
         if ( status === "進行中" ) return "primary"
         if ( status === "未着手" ) return "default"

@@ -10,7 +10,7 @@
         id: undefined, 
         title: undefined, 
         description: undefined, 
-        status: '', 
+        status: "未着手", 
         dueDate: undefined, 
         assignee: undefined, 
         createdAt: undefined 
@@ -34,17 +34,23 @@
     }
 
     //保存ボタンを押したとき
-    const handleSave = (editData: Task) => {
+    const handleSave = (editData: Omit<Task, "createdAt">) => {
+
+        const newTask: Task = {
+            ...editData,
+            createdAt: undefined
+        }
+
         //新規作成の場合に、editData.idに「配列の要素数＋１」の番号を付与
         if (isCreating.value) {
-            editData.id = tasks.value.length + 1
-            tasks.value.push(editData)
+            newTask.id = tasks.value.length + 1
+            tasks.value.push(newTask)
         } 
         //編集の場合は、該当するidのデータを上書き
         else { 
             for(let i = 0; i < tasks.value.length; i++){
-                if( tasks.value[i].id === editData.id ){
-                tasks.value[i] = editData
+                if( tasks.value[i].id === newTask.id ){
+                tasks.value[i] = newTask
                 }
             }
         }
