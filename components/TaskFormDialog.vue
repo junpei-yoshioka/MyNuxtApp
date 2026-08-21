@@ -1,21 +1,40 @@
-<script setup>
+<script setup lang="ts">
+
+    import type { Task, TaskStatus } from '~/types/task'
+
     const isEditing = ref(false)
-    const form = ref()
+    const formRef = useTemplateRef('form')
+
     //v-form,v-selectの
     const status = ['完了', '進行中', '未着手']
 
-    //空データで初期化
-    const editData = ref({id:undefined, title:undefined, description:undefined, status:undefined, dueDate:undefined, assignee: undefined, createdAt: undefined})
+    //データの初期化
+    const editData = ref<Omit<Task, "createdAt">>({
+        id: undefined,
+        title: undefined,
+        description: undefined, 
+        status: "未着手", 
+        dueDate: undefined, 
+        assignee: undefined, 
+    })
 
-    const props = defineProps([ 'data', 'showDialog', 'isCreating' ])
-    const emit = defineEmits([ 'click:close','click:save' ])
+    const props = defineProps<{
+        data: Task
+        showDialog: boolean
+        isCreating: boolean
+    }>()
+
+    const emit = defineEmits<{
+        'click:close': []
+        'click:save': [editData: Omit<Task, "createdAt">]
+    }>()
 
     //入力、読み取りモードの変更のフラグ
     const isFormMode = computed(() => props.isCreating || isEditing.value )
 
     // バリデーションルール
-    const formRules = ref([
-        v => !!v || '必須項目です'
+    const formRules = ([
+        (v: string) => !!v || '必須項目です'
     ])
 
     const handleEdit = () => {
@@ -25,24 +44,43 @@
 
     const handleClose = () => {
         
-        editData.value = {} //編集→キャンセル→新規作成の際にデータが残っていることを防ぐ）
+        //編集→キャンセル→新規作成の際にデータが残っていることを防ぐ）
+        editData.value = { 
+            id: undefined,
+            title: undefined, 
+            description: undefined, 
+            status: "未着手", 
+            dueDate: undefined, 
+            assignee: undefined, 
+        }
         emit('click:close')
         isEditing.value = false
     }
 
     //保存（バリデーションチェック）
     const validateAndSave = async () => {
-        const result = await form.value.validate() //formの:rulesの結果をresultに代入　バリデーションの結果が出るまで待機
-        if (!result.valid) return //validate関数の処理をここで終了
+        const result = await formRef.value?.validate() //form:rulesの結果をresultに代入　バリデーションの結果が出るまで待機
+        //value?. オプショナルチェーン演算子　値がnullの場合に、undefinedを返す
+
+        if (!result?.valid) return //result.validの値が偽（nullやundefined）の場合、ここで関数の処理を終了
 
         emit('click:save', editData.value)
         emit('click:close')
         isEditing.value = false
-        editData = {} //編集（データ書き換え）後に、editDataを初期化（編集→新規作成の際にデータが残っていることを防ぐ）
+
+        //編集→キャンセル→新規作成の際にデータが残っていることを防ぐ）
+        editData.value = { 
+            id: undefined,
+            title: undefined, 
+            description: undefined, 
+            status: "未着手", 
+            dueDate: undefined, 
+            assignee: undefined, 
+        }
     }
 
     //ステータス
-    const getStatusColor = (status) => {
+    const getStatusColor = (status: TaskStatus) => {
         if ( status === "完了" )  return "success"
         if ( status === "進行中" ) return "primary"
         if ( status === "未着手" ) return "default"
@@ -61,7 +99,7 @@
             <v-card-text>
                 <v-form v-if="isFormMode" ref="form">
                     <v-text-field v-model="editData.title" label="タイトル" type="text" :rules="formRules" />
-                    <v-text-field v-model="editData.description" label="詳細" type="text" :rules="formRules" />
+                    <v-text-field v-model="editData.description" label="詳細" type="text" />
                     <v-select v-model="editData.status" label="ステータス" :items="status" :rules="formRules" />
                     <v-text-field v-model="editData.dueDate" label="期限日" type="date" :rules="formRules" />
                     <v-text-field v-model="editData.assignee" label="担当者" type="text" :rules="formRules" />

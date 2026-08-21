@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+    import type { Task, TaskStatus } from '~/types/task'
+
     const headers = [
         { title:"タイトル", key: "title", width: "150px" },
         { title:"ステータス", key: "status", width: "100px" },
@@ -6,15 +8,23 @@
         { title:"担当者", key: "assignee", width: "100px" },
     ]
 
-    const props = defineProps([ 'tasks', 'search' ])
+    const props = defineProps<{
+        tasks: Task[]
+        search: string
+    }>()
 
-    const emit = defineEmits(['click:item', 'click:row'])
+    const emit = defineEmits<{
+        'click:item': [item: Task]
+    }>()
 
-    const handleRowClick = ( event, row ) => {
+    const handleRowClick = ( 
+        _event: Event,
+        row: { item: Task } 
+    ): void => {
         emit('click:item', row.item)
     }
 
-    const getStatusColor = (status) => {
+    const getStatusColor = ( status: TaskStatus) => {
         if ( status === "完了" )  return "success"
         if ( status === "進行中" ) return "primary"
         if ( status === "未着手" ) return "default"

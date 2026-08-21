@@ -1,15 +1,27 @@
-<script setup>
+<script setup lang="ts">
 
-    const { tasks } = getTasks()
+    import type { Task } from '~/types/task'
+
+    const { tasks } =  getTasks()
     const search = ref('')
 
-    const data = ref({id:undefined, title:undefined, description:undefined, status:undefined, dueDate:undefined, assignee: undefined, createdAt: undefined})
+    //データの初期化
+    const data = ref<Task>({
+        id: undefined, 
+        title: undefined, 
+        description: undefined, 
+        status: "未着手", 
+        dueDate: undefined, 
+        assignee: undefined, 
+        createdAt: undefined 
+    })
+
     const showDialog = ref(false)
 
     const isCreating = ref(false)
 
     //タスク一覧の行が押されたときに、データを取得
-    const handleRowClick = (row) => {
+    const handleRowClick = (row: Task) => {
         data.value = row
         showDialog.value = true
     }
@@ -22,17 +34,23 @@
     }
 
     //保存ボタンを押したとき
-    const handleSave = (editData) => {
+    const handleSave = (editData: Omit<Task, "createdAt">) => {
+
+        const newTask: Task = {
+            ...editData,
+            createdAt: undefined
+        }
+
         //新規作成の場合に、editData.idに「配列の要素数＋１」の番号を付与
         if (isCreating.value) {
-            editData.id = tasks.value.length + 1
-            tasks.value.push(editData)
+            newTask.id = tasks.value.length + 1
+            tasks.value.push(newTask)
         } 
         //編集の場合は、該当するidのデータを上書き
         else { 
             for(let i = 0; i < tasks.value.length; i++){
-                if( tasks.value[i].id === editData.id ){
-                tasks.value[i] = editData
+                if( tasks.value[i].id === newTask.id ){
+                tasks.value[i] = newTask
                 }
             }
         }
